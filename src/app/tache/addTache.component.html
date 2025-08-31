@@ -1,0 +1,42 @@
+                <div *ngIf="errorMessage" class="alert alert-danger">
+                {{ errorMessage }}
+                </div>
+                <form action="" [formGroup]="tacheForm" (ngSubmit)="onSubmit()">
+                <input type="number" class="form-control" formControlName="id" hidden>
+                <label for="">Titre</label>
+                <input type="text" class="form-control" formControlName="titre">
+                <div *ngIf=" submitted && f2['titre'].errors">
+                <span class="text-danger" *ngIf="f2['titre'].errors['required']">titre est oblogatoire</span>
+
+                </div>
+                <label for="">Description</label>
+                    <textarea type="text" class="form-control" formControlName="description"></textarea>
+                    <div *ngIf="submitted && f2['description'].errors">
+                    <span class="text-danger" *ngIf="f2['description'].errors['required']">description est oblogatoire</span>
+                   </div>
+                    <label for="">Date Limite</label>
+                        <input type="date" class="form-control" formControlName="dateLimite">
+                        <div *ngIf="submitted && f2['dateLimite'].errors">
+                <span class="text-danger" *ngIf="f2['dateLimite'].errors['required']">date Limite est oblogatoire</span>
+                </div>
+                    <label for="etat">Etat :</label>
+                    <select id="etat" class="form-control" formControlName="etat" required>
+                    <option value="">-- Sélectionner l'etat --</option>
+                    <option value="EN COURS">EN COURS</option>
+                    <option value="TERMINE">TERMINE</option>
+                    </select>
+                <div *ngIf="submitted && f2['etat'].errors">
+                <span class="text-danger" *ngIf="f2['etat'].errors['required']">etat est oblogatoire</span>
+                </div>
+                <label for="emp">Employe :</label>
+                    <select id="emp" class="form-control" formControlName="employeId" required>
+                    <option value="">-- Sélectionner l'employe --</option>
+                    <option *ngFor="let emp of employes" [ngValue]="emp.id">
+                        {{ emp.nomComplet }} 
+                    </option> 
+                    </select>
+                <div *ngIf="submitted && f2['employeId'].errors">
+                <span class="text-danger" *ngIf="f2['employeId'].errors['required']">employe est oblogatoire</span>
+                </div> 
+                <button class="btn btn-primary" type="submit">{{ this.id ? "update" : "Save"}}</button>     
+        </form>

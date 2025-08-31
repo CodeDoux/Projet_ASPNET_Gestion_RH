@@ -1,0 +1,11 @@
+<div *ngIf="errorMessage" class="alert alert-danger">
+    {{ errorMessage }}
+</div>
+<h2>Page de connexion</h2>
+<form [formGroup]="form" (ngSubmit)="login()">
+
+ <input formControlName="login" name="login" type="text" placeholder="login">
+ <input formControlName="password" name="password" type="password" placeholder="Mot de passe">
+ 
+ <button type="submit">Se connecter</button>
+</form>

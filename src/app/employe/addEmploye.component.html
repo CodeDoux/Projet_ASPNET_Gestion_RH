@@ -1,0 +1,61 @@
+                <form action="" [formGroup]="employeForm" (ngSubmit)="onSubmit()">
+                <input type="number" class="form-control" formControlName="id" hidden>
+                <label for="">Informations du compte</label>
+                <label for="">Email</label>
+                <input type="mailto" class="form-control" formControlName="email">
+                <div *ngIf=" submitted && f2['email'].errors">
+                <span class="text-danger" *ngIf="f2['email'].errors['required']">email est oblogatoire</span>
+
+                </div>
+                <label for="">Tel</label>
+                    <input type="text" class="form-control" formControlName="tel">
+                    <div *ngIf="submitted && f2['tel'].errors">
+                    <span class="text-danger" *ngIf="f2['tel'].errors['required']">tel est oblogatoire</span>
+                   </div>
+                    <label for="">login</label>
+                        <input type="text" class="form-control" formControlName="login">
+                        <div *ngIf="submitted && f2['login'].errors">
+                <span class="text-danger" *ngIf="f2['login'].errors['required']">login est oblogatoire</span>
+                </div>
+                <label for="">Password</label>
+                        <input type="text" class="form-control" formControlName="password">
+                        <div *ngIf="submitted && f2['password'].errors">
+                <span class="text-danger" *ngIf="f2['password'].errors['required']">password est oblogatoire</span>
+                </div>
+                <label for="">Informations de l'employe</label>
+                <label for="">Nom Complet</label>
+                <input type="text" class="form-control" formControlName="nomComplet">
+                <div *ngIf=" submitted && f2['nomComplet'].errors">
+                <span class="text-danger" *ngIf="f2['nomComplet'].errors['required']">Nom est oblogatoire</span>
+
+                </div>
+                <label for="">Poste</label>
+                    <input type="text" class="form-control" formControlName="poste">
+                    <div *ngIf="submitted && f2['poste'].errors">
+                    <span class="text-danger" *ngIf="f2['poste'].errors['required']">poste est oblogatoire</span>
+                   </div>
+                    <label for="">Date d'Embauche</label>
+                        <input type="date" class="form-control" formControlName="dateEmbauche">
+                        <div *ngIf="submitted && f2['dateEmbauche'].errors">
+                <span class="text-danger" *ngIf="f2['dateEmbauche'].errors['required']">date est oblogatoire</span>
+                </div>
+                <label for="">Salaire</label>
+                        <input type="number" class="form-control" formControlName="salaire">
+                        <div *ngIf="submitted && f2['salaire'].errors">
+                <span class="text-danger" *ngIf="f2['salaire'].errors['required']">salaire est oblogatoire</span>
+                </div>
+                <div *ngIf="isManager()">
+                    <label for="dept">Departement</label>
+                    <select id="dept" class="form-control" formControlName="deptId" required>
+                    <option value="">Sélectionner le departement</option>
+                    <option *ngFor="let dept of depts" [ngValue]="dept.id">
+                        {{ dept.nom }} 
+                    </option> 
+                    </select>
+                <div *ngIf="submitted && f2['deptId'].errors">
+                <span class="text-danger" *ngIf="f2['deptId'].errors['required']">departement est oblogatoire</span>
+                </div>
+                </div>
+                        <button class="btn btn-primary" type="submit">{{ this.id ? "update" : "Save"}}</button>
+                            
+                </form>

@@ -1,0 +1,27 @@
+<div class="container mt-4">
+  <h2>Tableau de bord Employé</h2>
+  <p><strong>Bienvenue,</strong></p>
+
+  <div class="row">
+    <div class="col-md-6">
+      <div class="card text-white bg-primary mb-3">
+        <div class="card-header">Tâches en cours</div>
+        <div class="card-body">
+          <h4 class="card-title">{{ totalEnCours }}</h4>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-6">
+      <div class="card text-white bg-success mb-3">
+        <div class="card-header">Tâches terminées</div>
+        <div class="card-body">
+          <h4 class="card-title">{{ totalTermine }}</h4>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div *ngIf="errorMessage" class="alert alert-danger">
+    {{ errorMessage }}
+  </div>

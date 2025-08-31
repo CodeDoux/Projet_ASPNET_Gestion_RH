@@ -1,0 +1,26 @@
+                <div *ngIf="errorMessage" class="alert alert-danger">
+                {{ errorMessage }}
+                </div>
+                <form action="" [formGroup]="deptForm" (ngSubmit)="onSubmit()">
+                <input type="number" class="form-control" formControlName="id" hidden>
+                <label for="">Nom Departement</label>
+                <input type="text" class="form-control" formControlName="nom" >
+                <div *ngIf=" submitted && f2['nom'].errors">
+                <span class="text-danger" *ngIf="f2['nom'].errors['required']">Nom est oblogatoire</span>
+
+                </div>
+                <label for="respId">Responsable</label>
+                <select id="respId" class="form-control" formControlName="resId" required>
+                <option value="">-- Sélectionner le responsable --</option>
+                <option *ngFor="let manager of managers" [ngValue]="manager.id">
+                  {{ manager.email }}
+                </option>
+                </select>
+                <div *ngIf="submitted && f2['resId'].errors">
+                <span class="text-danger" *ngIf="f2['resId'].errors['required']">responsable est oblogatoire</span>
+                </div>
+                
+                        
+                        <button class="btn btn-primary" type="submit">{{ this.id ? "update" : "Save"}}</button>
+                            
+                </form>

@@ -1,0 +1,44 @@
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Gestion des Departements</h1>
+        </div>
+
+        <div class="controls">
+            <div class="search-container">
+                <span class="search-icon">🔍</span>
+                <input type="text" class="search-input" placeholder="Rechercher un departement..." id="searchInput">
+            </div>
+            <a class="btn btn-add" routerLink="/addDept">
+                Ajouter un departement
+            </a>
+        </div>
+
+        <div class="table-container">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nom</th>
+                        <th>Responsable</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let dept of depts">
+                        <td><span class="dept-id">#{{dept.id}}</span></td>
+                        <td class="dept-name">{{dept.nom}}</td>
+                        <td><span class="dept-responsable">{{dept.responsable?.email }}</span></td>
+                        <td>
+                            <div class="actions">
+                                <button class="btn btn-danger" (click)="deleteDept(dept.id)">Supprimer</button>
+                                <button class="btn btn-primary" [routerLink]="['/updateDept', dept.id]">Modifier</button>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <body>

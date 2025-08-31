@@ -1,0 +1,64 @@
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Gestion des Employés</h1>
+        </div>
+
+
+
+        <div class="controls">
+            <div class="search-container">
+                <span class="search-icon">🔍</span>
+                <input type="text" class="search-input" placeholder="Rechercher un employé..." id="searchInput">
+            </div>
+            <a class="btn btn-add" routerLink="/addEmploye">
+                Ajouter Employé
+            </a>
+        </div>
+
+        <div class="table-container">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nom Complet</th>
+                        <th>Poste</th>
+                        <th>Date Embauche</th>
+                        <th>Salaire</th>
+                        <th>Département</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let employe of employes">
+                        <td><span class="employee-id">#{{employe.id}}</span></td>
+                        <td class="employee-name">{{employe.nomComplet}}</td>
+                        <td><span class="employee-position">{{employe.poste}}</span></td>
+                        <td>{{employe.dateEmbauche}}</td>
+                        <td class="salary">{{employe.salaire}}</td>
+                        <td>{{employe.dept?.nom}}</td>
+                        <td>
+                            <div class="actions">
+                                <button class="btn btn-danger" (click)="deleteEmploye(employe.id)">Supprimer</button>
+                                <button class="btn btn-primary" [routerLink]="['/updateEmploye', employe.id]">Modifier</button>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+     <script>
+ document.getElementById('searchInput').addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            const filteredEmployees = employes.filter(emp => 
+                emp.nomComplet.toLowerCase().includes(searchTerm) ||
+                emp.poste.toLowerCase().includes(searchTerm) ||
+                emp.deptId.toLowerCase().includes(searchTerm)
+            );
+            renderEmployees(filteredEmployees);
+        });
+
+        renderEmployees();
+    </script>
+</body>

@@ -1,0 +1,49 @@
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Gestion des Utilisateurs</h1>
+        </div>
+
+
+
+        <div class="controls">
+            <div class="search-container">
+                <span class="search-icon">🔍</span>
+                <input type="text" class="search-input" placeholder="Rechercher un utilisateur..." id="searchInput">
+            </div>
+            <a class="btn btn-add" routerLink="/addUser">
+                Ajouter un utilisateur
+            </a>
+        </div>
+
+        <div class="table-container">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Email</th>
+                        <th>Tel</th>
+                        <th>Login</th>
+                        <th>Role</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let user of users">
+                        <td><span class="user-id">#{{user.id}}</span></td>
+                        <td class="user-email">{{user.email}}</td>
+                        <td><span class="user-tel">{{user.tel}}</span></td>
+                        <td><span class="user-login">{{user.login}}</span></td>
+                        <td><span class="user-role">{{user.role}}</span></td>
+                        <td>
+                            <div class="actions">
+                                <button class="btn btn-danger" (click)="deleteUser(user.id)">Supprimer</button>
+                                <button class="btn btn-primary" [routerLink]="['/updateUser', user.id]">Modifier</button>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>

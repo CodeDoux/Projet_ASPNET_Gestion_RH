@@ -1,0 +1,58 @@
+<body>
+    <div *ngIf="errorMessage" class="alert alert-danger">
+                {{ errorMessage }}
+                </div>
+    <div class="container">
+        <div class="header">
+            <h1>Gestion des Taches</h1>
+        </div>
+
+
+
+        <div class="controls">
+            <div class="search-container">
+                <span class="search-icon">🔍</span>
+                <input type="text" class="search-input" placeholder="Rechercher une tache..." id="searchInput">
+            </div>
+            <a class="btn btn-add" routerLink="/addTache">
+                Ajouter une Tache
+            </a>
+        </div>
+
+        <div class="table-container">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+    <th >Titre</th>
+    <th >Description</th>
+    <th >Etat</th>
+    <th >Date Limite</th>
+    <th >Employe</th>
+    <th >Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let tache of taches">
+                        <td><span class="tache-id">#{{tache.id}}</span></td>
+                        <td class="tache-titre">{{tache.titre}}</td>
+                        <td><span class="tache-description">{{tache.description}}</span></td>
+                        <td><span class="tache-etat">{{tache.etat}}</span></td>
+                        <td><span class="tache-dateLimite">{{tache.dateLimite}}</span></td>
+                        <td><span class="tache-emp">{{tache.emp?.nomComplet }}</span></td>
+                        <td>
+                            <div class="actions">
+                                <button class="btn btn-danger" (click)="deleteTache(tache.id)">Supprimer</button>
+                                <button class="btn btn-primary" [routerLink]="['/updateTache', tache.id]">Modifier</button>
+                                <button class="btn btn-danger" (click)="terminerTache(tache.id)">Terminer ?</button>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+
+
+
